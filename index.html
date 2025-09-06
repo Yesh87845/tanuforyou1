@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Surprise</title>
+  <style>
+    :root{
+      --bg:#0b0b0b;
+      --accent:#ff3b30;
+      --text:#ffffff;
+      --shadow: 0 10px 30px rgba(0,0,0,0.7);
+    }
+    html,body{
+      height:100%;
+      margin:0;
+      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: linear-gradient(180deg, #0b0b0b 0%, #0f0f0f 100%);
+      color:var(--text);
+    }
+
+    /* CENTERING LAYOUT */
+    .stage{
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:24px;
+      text-align:center;
+      padding:24px;
+      box-sizing:border-box;
+    }
+
+    /* TOP OFFENSIVE LINE */
+    .insult{
+      font-size: calc(24px + 4.5vw); /* responsive big */
+      font-weight:800;
+      letter-spacing: 0.02em;
+      text-transform:none;
+      background: linear-gradient(90deg, var(--accent), #ff7a5a 60%, #ffd166 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: var(--shadow);
+      margin:0;
+      line-height:1;
+      word-break:break-word;
+    }
+
+    /* MIDDLE FINGER EMOJI */
+    .emoji{
+      font-size: calc(60px + 10vw); /* really big, scales with screen */
+      filter: drop-shadow(0 10px 30px rgba(0,0,0,0.6));
+      transform: translateY(0);
+      margin:0;
+      user-select:none;
+      -webkit-user-select:none;
+    }
+
+    /* small footer hint (optional) */
+    .hint{
+      font-size:12px;
+      opacity:0.6;
+      margin-top:12px;
+    }
+
+    /* responsiveness: keep things fitting on very small screens */
+    @media (max-width:420px){
+      .insult{ font-size: calc(20px + 6vw); }
+      .emoji{ font-size: calc(48px + 8vw); }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" role="main" aria-label="Surprise">
+    <h1 class="insult">F**k you Tanu</h1>
+    <div class="emoji" aria-hidden="true">🖕</div>
+    <div class="hint">(Close this tab if you want peace.)</div>
+  </div>
+</body>
+</html>
